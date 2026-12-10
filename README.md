@@ -301,3 +301,25 @@ http://127.0.0.1:8000/docs
 
 
 
+### 3. Future Improvements
+
+Possible improvements:
+
+- Password reset functionality.
+- Email verification.
+- Rich-text note editor.
+- Note sharing and collaboration.
+- Docker-based deployment.
+
+
+### 4. Author
+
+```markdown
+## Author
+
+**Biman Adhikary**
+
+- GitHub: https://github.com/biman2006
+
+
+
