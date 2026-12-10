@@ -206,12 +206,46 @@ alembic upgrade head
 you need two terminals
 
 - Terminal1- Start FastAPI backend
-
-uvicorn backend.main:app --reload
-
+  ```text
+   uvicorn backend.main:app --reload
+   ```
 - Terminal2- Staet frontend
-
+```text
 python -m http.server 5500 --bind 127.0.0.1 --directory frontend
+```
+
+## 📡 API Documentation
+
+NotesON provides RESTful APIs built with FastAPI for authentication, note management, searching, and category management.
+
+### API Base URL
+
+```text
+http://127.0.0.1:8000
+```
+
+### Available Endpoints
+
+| Method | Endpoint | Description | Authentication |
+|---|---|---|---|
+| GET | `/` | Check API health | No |
+| POST | `/auth/register` | Register a new user | No |
+| POST | `/auth/login` | Authenticate an existing user | No |
+| POST | `/notes` | Create a new note | Required |
+| GET | `/notes` | Retrieve notes | Required |
+| PUT | `/notes/{note_id}` | Update an existing note | Required |
+| PATCH | `/notes/{note_id}` | Partially update a note | Required |
+| DELETE | `/notes/{note_id}` | Delete a note | Required |
+| GET | `/search/{note_title}` | Search notes by title | Required |
+| POST | `/categories` | Create or retrieve a category | No |
+
+### API Testing
+
+You can explore and test all available API endpoints using the interactive Swagger UI documentation.
+
+```text
+http://127.0.0.1:8000/docs
+```
 
 
 
