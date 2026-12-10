@@ -158,5 +158,79 @@ NotesON/
 | `seed_categories.py` | Script for initializing predefined categories. |
 | `.env.example` | Example environment variable configuration. |
 
+## 🚀 Installation and Local Setup
+
+### Prerequisites 
+
+Before running NotesON, make sure you have installed:
+
+- Python 3.10 or above
+- Git
+- A code editor (VS Code recommended)
+- Web browser
+
+### 1. Clone the Repository
+
+git clone https://github.com/biman2006/NotesON.git
+
+cd NotesON
+
+### 2. Create a Virtual Environment
+
+python -m venv venv
+
+### Activate it on Windows
+
+venv\Scripts\activate
+
+## Activate it on Linux/macOS
+
+source venv/bin/activate
+
+### 3. Install Dependencies
+
+pip install -r requirements.txt
+
+### 4. Configure Environment Variables
+
+Create a `.env` file in the project root directory.
+
+Add the following variable:
+
+JWT_SECRET_KEY=your_generated_secret_key
+
+
+### 5. Apply Database Migrations
+
+alembic upgrade head
+
+### 6. Run the application
+
+you need two terminals
+
+Terminal1- Start FastAPI backend
+
+uvicorn backend.main:app --reload
+
+Terminal2- Staet frontend
+
+python -m http.server 5500 --bind 127.0.0.1 --directory frontend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
