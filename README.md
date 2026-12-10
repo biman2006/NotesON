@@ -285,3 +285,19 @@ For local API testing, visit:
 
 http://127.0.0.1:8000/docs
 
+
+## Application Demo
+
+### 1.Login Page
+
+![NotesON API Documentation](./docs/login.png)
+
+### 2.Registration Page
+![NotesON API Documentation](./docs/registration.png)
+
+### 3. Dashboard Page
+![NotesON API Documentation](./docs/registration.png)
+
+
+
+
