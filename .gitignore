@@ -1,0 +1,64 @@
+
+# ==============================
+# ENVIRONMENT & SECRETS
+# ==============================
+.env
+.env.*
+!.env.example
+
+# ==============================
+# PYTHON VIRTUAL ENVIRONMENT
+# ==============================
+venv/
+.venv/
+env/
+
+# ==============================
+# PYTHON CACHE
+# ==============================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ==============================
+# TESTING & COVERAGE
+# ==============================
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ==============================
+# DATABASES & BACKUPS
+# ==============================
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+
+# ==============================
+# IDE & EDITORS
+# ==============================
+.vscode/
+.idea/
+*.swp
+
+# ==============================
+# LOGS & TEMPORARY FILES
+# ==============================
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# ==============================
+# NODE / FRONTEND BUILD FILES
+# ==============================
+node_modules/
+dist/
+build/
+
+
+# Temporary project scripts
+show_structure.py

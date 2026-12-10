@@ -1,0 +1,459 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NotesON | Your Personal Workspace</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+
+    <main class="auth-shell" id="auth-screen">
+        <section class="auth-card" aria-labelledby="auth-heading">
+            <div class="brand auth-brand">
+                <div class="brand-icon">N</div>
+                <h2>NotesON</h2>
+            </div>
+            <p class="auth-eyebrow">YOUR PERSONAL WORKSPACE</p>
+            <h1 id="auth-heading">Welcome back</h1>
+            <p class="auth-intro">Sign in to pick up where you left off.</p>
+
+            <form id="login-form" class="auth-form">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" name="email" autocomplete="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <div class="password-field">
+                        <input type="password" id="login-password" name="password" autocomplete="current-password" required>
+                        <button type="button" class="password-toggle" data-password-toggle="login-password" aria-label="Show password">Show</button>
+                    </div>
+                </div>
+                <button type="submit" class="primary-button auth-submit">Sign in</button>
+            </form>
+
+            <form id="register-form" class="auth-form" hidden>
+                <div class="form-group">
+                    <label for="register-username">Username</label>
+                    <input type="text" id="register-username" name="username" minlength="3" maxlength="50" autocomplete="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email</label>
+                    <input type="email" id="register-email" name="email" autocomplete="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <div class="password-field">
+                        <input type="password" id="register-password" name="password" minlength="8" maxlength="128" autocomplete="new-password" required>
+                        <button type="button" class="password-toggle" data-password-toggle="register-password" aria-label="Show password">Show</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="confirm-password">Confirm password</label>
+                    <div class="password-field">
+                        <input type="password" id="confirm-password" name="confirm_password" minlength="8" maxlength="128" autocomplete="new-password" required>
+                        <button type="button" class="password-toggle" data-password-toggle="confirm-password" aria-label="Show password">Show</button>
+                    </div>
+                </div>
+                <button type="submit" class="primary-button auth-submit">Create account</button>
+            </form>
+
+            <p id="auth-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+            <p class="auth-switch">
+                <span id="auth-switch-prompt">New to NotesON?</span>
+                <button type="button" id="auth-switch-button" class="text-button">Create an account</button>
+            </p>
+            <p class="auth-security-note">Your sign-in token stays in memory and is cleared when you sign out or close this page.</p>
+        </section>
+    </main>
+
+    <div class="app-container" id="app-container" hidden>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">N</div>
+                <h2>NotesON</h2>
+            </div>
+
+            <!-- Workspace Navigation -->
+            <div class="sidebar-section">
+
+                <p class="sidebar-label">WORKSPACE</p>
+
+                <a href="#" class="nav-link active" data-view="all">
+                    <span>▦</span>
+                    Dashboard
+                </a>
+
+                <a href="#" class="nav-link" data-view="all">
+                    <span>▤</span>
+                    All Notes
+                </a>
+
+                <a href="#" class="nav-link" data-view="completed">
+                    <span>✓</span>
+                    Completed
+                </a>
+
+                <a href="#" class="nav-link" data-view="pending">
+                    <span>◷</span>
+                    Pending
+                </a>
+
+            </div>
+
+            <!-- Category Navigation -->
+            <div class="sidebar-section">
+
+                <p class="sidebar-label">CATEGORIES</p>
+
+                <a href="#" class="nav-link" data-category="Personal">
+                    <span class="category-dot personal"></span>
+                    Personal
+                </a>
+
+                <a href="#" class="nav-link" data-category="Study">
+                    <span class="category-dot study"></span>
+                    Study
+                </a>
+
+                <a href="#" class="nav-link" data-category="Coding">
+                    <span class="category-dot coding"></span>
+                    Coding
+                </a>
+
+                <a href="#" class="nav-link" data-category="DSA">
+                    <span class="category-dot dsa"></span>
+                    DSA
+                </a>
+
+                <a href="#" class="nav-link" data-category="project">
+                    <span class="category-dot project"></span>
+                    Project
+                </a>
+
+            </div>
+
+            <div class="sidebar-footer">
+                <p>Stay organized.</p>
+                <span>Your thoughts, one place.</span>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Top Navigation -->
+            <header class="topbar">
+
+                <div>
+                    <p class="breadcrumb">Workspace / Dashboard</p>
+                    <h1>My Workspace</h1>
+                </div>
+
+                <div class="topbar-actions">
+                    <button
+                        type="button"
+                        class="primary-button"
+                        id="new-note-btn"
+                    >
+                        + New Note
+                    </button>
+                    <button type="button" id="logout-button" class="secondary-button logout-button">Sign out</button>
+                </div>
+
+            </header>
+
+
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+
+                <h2>Good to see you!</h2>
+
+                <p>
+                    Capture your ideas, organize your thoughts
+                    and stay productive.
+                </p>
+
+            </section>
+
+
+            <!-- Statistics -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">▤</div>
+                    <p>Total Notes</p>
+                    <h2 id="total-notes">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <p>Completed</p>
+                    <h2 id="completed-notes">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">◷</div>
+                    <p>Pending</p>
+                    <h2 id="pending-notes">0</h2>
+                </div>
+
+            </section>
+
+
+            <!-- Create Note Section -->
+            <section class="editor-section" id="editor-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Create a new note</h2>
+                        <p>Write down something worth remembering.</p>
+                    </div>
+
+                </div>
+
+
+                <!-- Note Form -->
+                <form id="note-form">
+
+                    <!-- Title -->
+                    <div class="form-group">
+
+                        <label for="title">Note Title</label>
+
+                        <input
+                            type="text"
+                            id="title"
+                            name="title"
+                            placeholder="Give your note a title..."
+                            minlength="3"
+                            maxlength="50"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Content -->
+                    <div class="form-group">
+
+                        <label for="content">Note Content</label>
+
+                        <textarea
+                            id="content"
+                            name="content"
+                            rows="5"
+                            placeholder="Start writing your thoughts..."
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+                    <!-- Category and Status -->
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="category">Category</label>
+
+                            <select
+                                id="category"
+                                name="category"
+                                required
+                            >
+                                <option value="Personal" selected>
+                                    Personal
+                                </option>
+
+                                <option value="Study">
+                                    Study
+                                </option>
+
+                                <option value="Coding">
+                                    Coding
+                                </option>
+
+                                <option value="DSA">
+                                    DSA
+                                </option>
+
+                                <option value="project">
+                                    Project
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="is_complete">
+                                Completion Status
+                            </label>
+
+                            <select
+                                id="is_complete"
+                                name="is_complete"
+                            >
+                                <option value="false" selected>
+                                    Pending
+                                </option>
+
+                                <option value="true">
+                                    Completed
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Form Actions -->
+                    <div class="form-actions">
+
+                        <button
+                            type="reset"
+                            class="secondary-button"
+                        >
+                            Clear
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="primary-button"
+                        >
+                            Save Note
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- Notes Section -->
+            <section class="notes-section">
+
+                <div class="notes-header">
+
+                    <div>
+                        <h2>My Notes</h2>
+                        <p>Your saved thoughts and ideas.</p>
+                    </div>
+
+                    <input
+                        type="search"
+                        id="search-notes"
+                        placeholder="Search notes..."
+                        aria-label="Search notes"
+                    >
+                    <button type="button" class="secondary-button search-button" id="search-button">Search title</button>
+                </div>
+                <p class="search-hint">Enter a full title to search the server; typing also filters your loaded notes.</p>
+
+
+                <!-- Status Filters -->
+                <div class="notes-toolbar">
+
+                    <button
+                        type="button"
+                        class="filter-button active"
+                        data-filter="all"
+                    >
+                        All Notes
+                    </button>
+
+                    <button
+                        type="button"
+                        class="filter-button"
+                        data-filter="pending"
+                    >
+                        Pending
+                    </button>
+
+                    <button
+                        type="button"
+                        class="filter-button"
+                        data-filter="completed"
+                    >
+                        Completed
+                    </button>
+
+                </div>
+
+
+                <!-- Notes Rendered by JavaScript -->
+                <div
+                    id="notes-container"
+                    class="notes-grid"
+                    aria-live="polite"
+                >
+                    <!-- Notes will be rendered here using JavaScript -->
+                </div>
+
+            </section>
+
+
+            <!-- Footer -->
+            <footer class="app-footer">
+                Made with care · NotesON
+            </footer>
+
+        </main>
+
+    </div>
+
+    <dialog id="edit-dialog" class="edit-dialog" aria-labelledby="edit-heading">
+        <form id="edit-form">
+            <div class="section-heading">
+                <h2 id="edit-heading">Edit note</h2>
+                <p>Update your title and content.</p>
+            </div>
+            <div class="form-group">
+                <label for="edit-title">Note title</label>
+                <input type="text" id="edit-title" minlength="3" maxlength="50" required>
+            </div>
+            <div class="form-group">
+                <label for="edit-content">Note content</label>
+                <textarea id="edit-content" rows="5" required></textarea>
+            </div>
+            <p class="edit-category-hint">The current API does not support changing a note's category.</p>
+            <div class="form-actions">
+                <button type="button" class="secondary-button" id="cancel-edit">Cancel</button>
+                <button type="submit" class="primary-button">Save changes</button>
+            </div>
+        </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- JavaScript -->
+    <script src="api.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
