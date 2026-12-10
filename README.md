@@ -85,7 +85,7 @@ The project focuses on implementing practical backend development concepts, incl
 
 ## 🏗️ Application Architecture
 The following diagram illustrates how the frontend, backend, and database interact.
-![NotesON Architecture](./docs/architecture.png)
+![NotesON Architecture](./NotesON%20Application%20Architecture%20Flow.png)
 
 # How the application works
 1. The user interacts with the frontend.
