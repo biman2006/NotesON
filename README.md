@@ -315,7 +315,7 @@ Possible improvements:
 ### 4. Author
 
 ```markdown
-## Author
+
 
 **Biman Adhikary**
 
