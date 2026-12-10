@@ -208,13 +208,15 @@ alembic upgrade head
 
 you need two terminals
 
-Terminal1- Start FastAPI backend
+### Terminal1- Start FastAPI backend
 
 uvicorn backend.main:app --reload
 
-Terminal2- Staet frontend
+### Terminal2- Staet frontend
 
 python -m http.server 5500 --bind 127.0.0.1 --directory frontend
+
+
 
 
 
