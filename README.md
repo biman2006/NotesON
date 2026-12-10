@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 
 
 
@@ -284,4 +284,4 @@ NotesON uses FastAPI's Swagger UI to provide interactive API documentation.
 For local API testing, visit:
 
 http://127.0.0.1:8000/docs
->>>>>>> a0e7974 (Improve README with architecture and screenshots)
+
