@@ -296,7 +296,7 @@ http://127.0.0.1:8000/docs
 ![NotesON API Documentation](./docs/registration.png)
 
 ### 3. Dashboard Page
-![NotesON API Documentation](./docs/registration.png)
+![NotesON API Documentation](./docs/dashboard.png)
 
 
 
