@@ -247,6 +247,17 @@ You can explore and test all available API endpoints using the interactive Swagg
 http://127.0.0.1:8000/docs
 ```
 
+### Interactive API Documentation
+
+NotesON uses FastAPI's Swagger UI to provide interactive API documentation.
+
+![NotesON API Documentation](screenshots/api-documentation.png)
+
+For local API testing, visit:
+
+http://127.0.0.1:8000/docs
+
+
 
 
 
