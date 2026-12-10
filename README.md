@@ -82,3 +82,81 @@ The project focuses on implementing practical backend development concepts, incl
 - **Passlib / Argon2:** Password hashing, if this is the library used in your implementation.
 - **Python-JOSE or PyJWT:** JWT creation and verification, depending on your actual implementation.
 - **Uvicorn:** Running the FastAPI application as an ASGI server.
+
+## 🏗️ Application Architecture
+The following diagram illustrates how the frontend, backend, and database interact.
+![NotesON Architecture](docs/architecture.png)
+
+# How the application works
+1. The user interacts with the frontend.
+2. JavaScript sends HTTP requests to FastAPI.
+3. For protected operations, the frontend includes a JWT access token in the Authorization header.
+4. FastAPI validates the token and identifies the current user.
+5. SQLAlchemy performs the required database operations.
+6. FastAPI returns a JSON response to the frontend.
+
+### Project Structure
+
+```text
+NotesON/
+│
+├── backend/
+│   ├── core/
+│   │   └── security.py
+│   │
+│   ├── migrations/
+│   │   ├── versions/
+│   │   ├── env.py
+│   │   └── script.py.mako
+│   │
+│   ├── models/
+│   │   ├── Note.py
+│   │   ├── Users.py
+│   │   ├── category.py
+│   │   └── __init__.py
+│   │
+│   ├── tests/
+│   │   ├── test_basic.py
+│   │   └── test_main.py
+│   │
+│   ├── database.py
+│   ├── main.py
+│   ├── schemas.py
+│   └── __init__.py
+│
+├── frontend/
+│   ├── api.js
+│   ├── index.html
+│   ├── script.js
+│   └── style.css
+│
+├── .env.example
+├── .gitignore
+├── alembic.ini
+├── requirements.txt
+├── seed_categories.py
+├── test_auth_schema.py
+└── test_auth_security.py
+```
+
+### Directory and File Description
+
+| Directory / File | Description |
+|---|---|
+| `backend/core/` | Contains authentication and security-related logic. |
+| `backend/migrations/` | Contains Alembic database migration scripts. |
+| `backend/models/` | Defines SQLAlchemy database models. |
+| `backend/tests/` | Contains backend API tests. |
+| `backend/database.py` | Database connection and session configuration. |
+| `backend/main.py` | FastAPI application and API endpoints. |
+| `backend/schemas.py` | Pydantic request and response schemas. |
+| `frontend/` | Contains the HTML, CSS and JavaScript frontend. |
+| `frontend/api.js` | Handles communication with backend APIs. |
+| `frontend/script.js` | Handles frontend functionality and interactions. |
+| `alembic.ini` | Alembic configuration. |
+| `requirements.txt` | Python project dependencies. |
+| `seed_categories.py` | Script for initializing predefined categories. |
+| `.env.example` | Example environment variable configuration. |
+
+
+
