@@ -23,6 +23,8 @@ Users can create an account, authenticate themselves, and manage their notes thr
 
 The application follows a client-server architecture, where the frontend communicates with the FastAPI backend through RESTful APIs. SQLAlchemy handles database operations, while JWT authentication protects endpoints that require an authenticated user.
 
+The project focuses on implementing practical backend development concepts, including authentication, authorization, database relationships, CRUD operations, input validation, database migrations, and automated testing.
+
 
 ## ✨ Key Features
 
@@ -58,7 +60,7 @@ The application follows a client-server architecture, where the frontend communi
 - Automated API testing using Pytest.
 - Authentication and authorization testing.
 - Validation of CRUD operations and user data isolation.
-The project focuses on implementing practical backend development concepts, including authentication, authorization, database relationships, CRUD operations, input validation, database migrations, and automated testing.
+
 
 ## 🛠️ Technology Stack
 
@@ -77,11 +79,6 @@ The project focuses on implementing practical backend development concepts, incl
 | **Pytest** | Writing and running automated tests. |
 | **Git & GitHub** | Version control and source code hosting. |
 
-### Backend Libraries
-
-- **Passlib / Argon2:** Password hashing, if this is the library used in your implementation.
-- **Python-JOSE or PyJWT:** JWT creation and verification, depending on your actual implementation.
-- **Uvicorn:** Running the FastAPI application as an ASGI server.
 
 ## 🏗️ Application Architecture
 The following diagram illustrates how the frontend, backend, and database interact.
@@ -208,11 +205,11 @@ alembic upgrade head
 
 you need two terminals
 
-### Terminal1- Start FastAPI backend
+- Terminal1- Start FastAPI backend
 
 uvicorn backend.main:app --reload
 
-### Terminal2- Staet frontend
+- Terminal2- Staet frontend
 
 python -m http.server 5500 --bind 127.0.0.1 --directory frontend
 
