@@ -8,16 +8,19 @@ from backend.models.Users import User
 from sqlalchemy.orm import Session
 from sqlalchemy import func
 from sqlalchemy.exc import IntegrityError
-Base.metadata.create_all(bind=engine)
+
 from fastapi.middleware.cors import CORSMiddleware
 from backend.core.security import get_current_user, hashed_password, create_access_token, verify_password
-
+import os 
 
 app=FastAPI()
 
+FRONTEND_URL=os.getenv("FRONTEND_URL",
+                       "http://127.0.0.1:5500")
+
 app.add_middleware(
      CORSMiddleware,
-     allow_origins=["http://127.0.0.1:8000",
+     allow_origins=[FRONTEND_URL,
                     "http://127.0.0.1:5500"],
 
                     allow_credentials=True,
