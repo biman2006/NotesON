@@ -91,4 +91,4 @@ def downgrade() -> None:
         batch_op.drop_index('ix_Notes_user_id')
         batch_op.drop_column('user_id')
 
-    # Intentionally keep users: it may contain pre-existing user data.
+    # Keep users table and its data.
