@@ -50,7 +50,7 @@ class Notes(Base):
     user_id=Column(
         Integer,
         ForeignKey("users.user_id"),
-        nullable=False,
+        nullable=True,
         index=True
     )
 

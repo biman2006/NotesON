@@ -11,9 +11,47 @@ from sqlalchemy.exc import IntegrityError
 
 from fastapi.middleware.cors import CORSMiddleware
 from backend.core.security import get_current_user, hashed_password, create_access_token, verify_password
-import os 
+import os
+
 
 app=FastAPI()
+
+DEFAULT_CATEGORIES = [
+    "Personal",
+    "Study",
+    "Coding",
+    "DSA",
+    "Project"
+]
+
+
+def initialize_default_categories():
+    db_generator=get_db()
+    db = next(db_generator)
+
+
+    try:
+        for category_name in DEFAULT_CATEGORIES:
+            existing_category = db.query(Category).filter(
+                func.lower(Category.name) == category_name.lower()
+            ).first()
+
+            if existing_category is None:
+                db.add(Category(name=category_name))
+
+        db.commit()
+
+    except Exception:
+        db.rollback()
+        raise
+
+    finally:
+
+        db_generator.close()
+
+@app.on_event("startup")
+def startup_event():
+    initialize_default_categories()
 
 FRONTEND_URL=os.getenv("FRONTEND_URL",
                        "http://127.0.0.1:5500")
@@ -74,22 +112,22 @@ def create_note(note:Note_creation, db:Session=Depends(get_db), current_user:Use
 @app.get("/notes", response_model=list[Note_Response])
 def fetch_note(skip:int=Query(default=0,ge=0),limit:int=Query(default=3,ge=1,le=100),db:Session=Depends(get_db), current_user:User=Depends(get_current_user)):
     return db.query(Notes).filter(Notes.user_id==current_user.user_id).offset(skip).limit(limit).all()
-    
+
 
 
 @app.put("/notes/{note_id}", response_model=Note_Response )
 def update_note(note_id:int,updated_note:Note_update,db:Session=Depends(get_db), current_user:User=Depends(get_current_user)):
-    
+
     note=db.query(Notes).filter(Notes.id==note_id, Notes.user_id==current_user.user_id).first()
 
     if note is None:
             raise HTTPException (
-            
+
                     status_code=404,
                     detail="Note not found"
-            
+
                 )
-        
+
     note.title=updated_note.title
     note.content=updated_note.content
     note.is_complete=updated_note.is_complete
@@ -106,35 +144,35 @@ def update_note(note_id:int,updated_note:Note_update,db:Session=Depends(get_db),
 
               status_code=400,
               detail="Database constraint violated. Please provide valid data."
-              
+
          )
     except Exception:
          db.rollback()
          raise
 
     return note
-    
+
 
 
 @app.delete("/notes/{note_id}", response_model=Note_Delete_response)
 def delete_note(note_id:int, db:Session=Depends(get_db), current_user:User=Depends(get_current_user)):
-    
+
         note=db.query(Notes).filter(Notes.id==note_id, Notes.user_id==current_user.user_id).first()
 
 
 
         if note is None:
-                
+
             raise HTTPException(
                         status_code=404,
                         detail="Note not found"
                     )
         try:
-        
+
             db.delete(note)
             db.commit()
 
-             
+
         except Exception:
              db.rollback()
              raise
@@ -143,13 +181,13 @@ def delete_note(note_id:int, db:Session=Depends(get_db), current_user:User=Depen
               #  remaining_notes["id"]=index
 
 
-        
+
         return{
             "message":"Note deleted successfully",
-            
+
             "deleted_note_id":note.id}
 
-        
+
 
 
 @app.patch("/notes/{note_id}", response_model=Note_Response)
@@ -160,12 +198,12 @@ def update_note_partially(note_id:int,updated_note:Partial_update, db:Session=De
 
 
     if note is None:
-                    
+
         raise HTTPException(
                 status_code=404,
                 detail="Note not found"
                         )
-        
+
     update_field=updated_note.model_dump(exclude_unset=True)
 
 
@@ -175,7 +213,7 @@ def update_note_partially(note_id:int,updated_note:Partial_update, db:Session=De
             detail="No field provided for update"
         )
 
-    
+
     note.updated_at= datetime.now(timezone.utc)
 
     for key,value in update_field.items():
@@ -207,7 +245,7 @@ def search_note(note_title:str,db:Session=Depends(get_db), current_user:User=Dep
             detail="No notes found with this title"
         )
     return note
-        
+
 
 @app.post("/categories", status_code=201)
 def Create_category(
@@ -299,7 +337,7 @@ def user_login(credentials:UserLogin,db:Session=Depends(get_db)):
           raise HTTPException(
                status_code=401,
                detail="Invalid email or password"
-          ) 
+          )
 
      password=verify_password(credentials.password,existing_email.password_hash)
 
