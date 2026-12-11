@@ -1,10 +1,10 @@
 from backend.database import Base
-from sqlalchemy import Column,String,Integer,Text,Boolean,DateTime
+from sqlalchemy import Column, String, Integer, Text, DateTime
 from sqlalchemy.sql import func
 from sqlalchemy import CheckConstraint
 from sqlalchemy import ForeignKey
 from sqlalchemy.orm import relationship 
-
+from backend.database_types import CompatibleBoolean
 
 
 
@@ -31,7 +31,12 @@ class Notes(Base):
 
     content=Column(Text,nullable=False)
 
-    is_complete=Column(Boolean,default=False, nullable=False, server_default="0")
+    is_complete = Column(
+    CompatibleBoolean(),
+    default=False,
+    nullable=False,
+    server_default="0"
+)
     
     created_at=Column(DateTime(timezone=True),
                       server_default=func.now(),
