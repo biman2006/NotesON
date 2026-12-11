@@ -8,7 +8,7 @@ CategoryType=Literal[
    "Study",
    "Coding",
    "DSA",
-   "project"
+   "Project"
 ]
 
 class Note_creation(BaseModel):
@@ -136,7 +136,7 @@ class Note_Delete_response(BaseModel):
 # categroy Schema 
 
 class Category_name(BaseModel):
-   name:Literal["Personal","Study","Coding", "DSA", "project" ]
+   name:Literal["Personal","Study","Coding", "DSA", "Project" ]
 
 
    
