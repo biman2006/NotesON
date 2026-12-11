@@ -79,7 +79,7 @@ def get_current_user(
         if not isinstance(user_id,str) or not user_id.isdigit():
             raise HTTPException(status_code=401,
                                 detail="Invalid Token",
-                                headers={"WWW-Authentication":"Bearer"})
+                                headers={"WWW-Authenticate": "Bearer"})
     except jwt.InvalidTokenError:
         raise HTTPException(
             status_code=401,

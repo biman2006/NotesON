@@ -62,3 +62,21 @@ build/
 
 # Temporary project scripts
 show_structure.py
+
+
+
+# ==============================
+# LAYERBASE TESTING SCRIPTS
+# ==============================
+layerbase_*_test.py
+test_layerbase_*.py
+layerbase_*.py
+
+# ==============================
+# LOCAL TEST DATABASES & BACKUPS
+# ==============================
+notes.db
+notes_backup.db
+notes_before_migration_repair.db
+notes_pre_jwt_backup.db
+.notes_before_migration_backup.db
