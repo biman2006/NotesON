@@ -123,6 +123,26 @@ class Note_Response(BaseModel):
           return None
        return value.name
 
+    @field_validator("created_at", "updated_at", mode="before")
+    @classmethod
+    def convert_timestamp(cls, value):
+
+        if isinstance(value, datetime):
+            return value
+
+        if isinstance(value, (int, float)) or (
+            isinstance(value, str) and value.isdigit()
+        ):
+            timestamp = float(value)
+
+            # Convert microseconds to seconds
+            if timestamp > 1_000_000_000_000:
+                timestamp = timestamp / 1_000_000
+
+            return datetime.fromtimestamp(timestamp, tz=timezone.utc)
+
+        return value
+
 class Note_Delete_response(BaseModel):
     message:str
     deleted_note_id:int
