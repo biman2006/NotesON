@@ -70,6 +70,10 @@ app.add_middleware(
 def health():
     return {"message":"Note maker is running"}
 
+@app.get("/health")
+def health_check():
+    return {"status": "ok"}
+
 #db=[]
 @app.post("/notes", response_model=Note_Response, status_code=201)
 def create_note(note:Note_creation, db:Session=Depends(get_db), current_user:User=Depends(get_current_user)):
