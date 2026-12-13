@@ -21,6 +21,7 @@
 <body>
 
     <main class="auth-shell" id="auth-screen">
+        
         <section class="auth-card" aria-labelledby="auth-heading">
             <div class="brand auth-brand">
                 <div class="brand-icon">N</div>
@@ -161,25 +162,45 @@
         <main class="main-content">
 
             <!-- Top Navigation -->
-            <header class="topbar">
+            
+<!-- Top Navigation -->
+<header class="topbar">
 
-                <div>
-                    <p class="breadcrumb">Workspace / Dashboard</p>
-                    <h1>My Workspace</h1>
-                </div>
+    <!-- Mobile Hamburger Button -->
+    <button
+        type="button"
+        id="menuToggle"
+        class="menu-toggle"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+    >
+        ☰
+    </button>
 
-                <div class="topbar-actions">
-                    <button
-                        type="button"
-                        class="primary-button"
-                        id="new-note-btn"
-                    >
-                        + New Note
-                    </button>
-                    <button type="button" id="logout-button" class="secondary-button logout-button">Sign out</button>
-                </div>
+    <div>
+        <p class="breadcrumb">Workspace / Dashboard</p>
+        <h1>My Workspace</h1>
+    </div>
 
-            </header>
+    <div class="topbar-actions">
+        <button
+            type="button"
+            class="primary-button"
+            id="new-note-btn"
+        >
+            + New Note
+        </button>
+
+        <button
+            type="button"
+            id="logout-button"
+            class="secondary-button logout-button"
+        >
+            Sign out
+        </button>
+    </div>
+
+</header>
 
 
             <!-- Welcome Section -->

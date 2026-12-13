@@ -31,6 +31,24 @@ const editDialog = document.querySelector("#edit-dialog");
 const editForm = document.querySelector("#edit-form");
 const editTitleInput = document.querySelector("#edit-title");
 const editContentInput = document.querySelector("#edit-content");
+const menuToggle = document.getElementById("menuToggle");
+const sidebar = document.querySelector(".sidebar");
+
+// Mobile sidebar toggle
+menuToggle.addEventListener("click", () => {
+    const isOpen = sidebar.classList.toggle("active");
+
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+});
+
+// Close sidebar after selecting a navigation item
+navLinks.forEach(link => {
+    link.addEventListener("click", () => {
+        sidebar.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+    });
+});
+
 
 let notes = [];
 let activeFilter = "all";
